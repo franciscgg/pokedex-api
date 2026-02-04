@@ -1,4 +1,4 @@
 package com.franciscgg.pokedex.infrastructure.dto;
 
-public record PokmeonType(int slot, TypeRef type) {
+public record PokemonType(int slot, TypeRef type) {
 }
