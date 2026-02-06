@@ -2,6 +2,7 @@ package com.franciscgg.pokedex.infrastructure.client;
 
 import com.franciscgg.pokedex.infrastructure.dto.PokemonApiResponse;
 import com.franciscgg.pokedex.infrastructure.dto.PokemonFormApiResponse;
+import com.franciscgg.pokedex.infrastructure.dto.PokemonListResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -28,5 +29,10 @@ public class PokeApiClient {
                 baseUrl + "/pokemon-form/" + formId,
                 PokemonFormApiResponse.class
         );
+    }
+
+    public PokemonListResponse getAllPokemonList(Integer limit, Integer offset) {
+        String url = String.format("%s/pokemon?limit=%d&offset=%d", baseUrl, limit, offset);
+        return restTemplate.getForObject(url, PokemonListResponse.class);
     }
 }
