@@ -8,6 +8,7 @@ import com.franciscgg.pokedex.infrastructure.client.PokeApiClient;
 import com.franciscgg.pokedex.infrastructure.dto.PokemonApiResponse;
 import com.franciscgg.pokedex.infrastructure.dto.PokemonFormApiResponse;
 import com.franciscgg.pokedex.infrastructure.dto.PokemonFormRef;
+import com.franciscgg.pokedex.infrastructure.dto.PokemonListResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -26,6 +27,12 @@ public class PokemonGatewayImpl implements PokemonGateway {
         return parts[parts.length - 1].isEmpty() // verifica se a ultima parte é vazia
                 ? parts[parts.length - 2] // se for vazia, retorna a penultima parte
                 : parts[parts.length - 1]; // se não for vazia, retorna a ultima parte
+    }
+
+    @Override
+    public PokemonListResponse getAllPokemonList(Integer limit, Integer offset) {
+        log.info("Fetching Pokemon list with limit: {} and offset: {}", limit, offset);
+        return client.getAllPokemonList(limit, offset);
     }
 
     @Override
